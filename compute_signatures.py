@@ -62,8 +62,8 @@ def compute_all_signatures(k=3):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--k", type=int, default=3, help="signature truncation level")
-    ap.add_argument("--out", default="data/results/signatures.csv")
+    ap.add_argument("--k", type=int, default=5, help="signature truncation level")
+    ap.add_argument("--out", default="data/results/signatures_k=5.csv")
     args = ap.parse_args()
 
     signatures, signature_seconds, setup_seconds = compute_all_signatures(k=args.k)
