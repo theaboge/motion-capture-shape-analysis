@@ -8,7 +8,8 @@ recomputed. The settings are stored in every row, and a run refuses to append
 to a file that was made with different settings. (A file from before this was added has no
 `settings` column and is accepted as it is.)
 
-The defaults are the original setup (L-BFGS, 500 iterations, L = M = 10, K = 1024).
+The defaults are the setup used for the results (L-BFGS, smoothing widths 41, 11, 3, 1, at most 500 iterations per stage,
+L = M = 10, K = 1024). Use --smoothing 1 to run without smoothing.
 The tuning section of notebooks/explore.ipynb compares other settings, for example Adam:
 
     python compute_dl.py --optimizer adam --lr 0.03 --schedule cosine --steps 3000 --out data/results/dl_adam.csv
@@ -103,7 +104,7 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=0.01, help="learning rate (Adam)")
     ap.add_argument("--steps", type=int, default=3000, help="number of steps (Adam)")
     ap.add_argument("--schedule", choices=["constant", "cosine"], default="constant", help="how the learning rate changes (Adam)")
-    ap.add_argument("--smoothing", type=int, nargs="+", default=[1], help="widths of the moving average on q during the search, coarse to fine (1 = none)")
+    ap.add_argument("--smoothing", type=int, nargs="+", default=[41, 11, 3, 1], help="widths of the moving average on q during the search, coarse to fine (1 = none)")
     ap.add_argument("--layers", type=int, default=10, help="number of layers L in the reparameterization network")
     ap.add_argument("--functions", type=int, default=10, help="number of basis functions M per layer")
     ap.add_argument("--k", type=int, default=1024, help="number of points where the loss is evaluated")

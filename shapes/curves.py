@@ -43,7 +43,7 @@ def distance(c0, c1, I0=None, I1=None):
     return L2_metric(q0, q1, I0, I1)
 
 
-def dynamic_distance(c0, c1, depth=5):
+def dynamic_distance(c0, c1, depth=9):
     """
     Dynamic programming distance between two curves in SO(3)^d, with time alignment. Recurses over multi-joint curves.
 
@@ -54,7 +54,7 @@ def dynamic_distance(c0, c1, depth=5):
     c1 : ndarray, shape (n, 3, 3) or (d, n, 3, 3)
         Another curve (or multi-joint curve) of rotation matrices.
     depth : int, optional   
-        The depth of the dynamic programming search. Higher values are more accurate but slower. Default is 5.
+        The depth of the dynamic programming search. Higher values are more accurate but slower. Default is 9.
 
     Returns
     -------

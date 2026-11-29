@@ -16,14 +16,15 @@ from .logger import Silent
 
 
 def find_optimal_diffeomorphism_dl(q0, q1, I0, I1, layers=10, functions=10, k=1024, max_iter=500, return_loss=False,
-                                   optimizer="lbfgs", lr=1e-2, steps=3000, schedule="constant", smoothing=(1,),
-                                   return_history=False):
+                                   optimizer="lbfgs", lr=1e-2, steps=3000, schedule="constant", smoothing=(41, 11, 3, 1),
+                                   return_history=False, return_network=False):
     """
     Find the optimal reparameterization of one curve onto another, by training a
     residual network phi = phi_L o ... o phi_1 to minimize the discrete
     version of the L2 distance between the SRVTs of the curves.
 
-    The defaults are the setup of the original method: L-BFGS, no smoothing.
+    The defaults are the setup used for the results: L-BFGS with smoothing widths 41, 11, 3, 1, L = M = 10, K = 1024 and at
+    most 500 iterations per stage. Pass smoothing=(1,) to run without smoothing.
 
     Parameters
     ----------
@@ -52,9 +53,12 @@ def find_optimal_diffeomorphism_dl(q0, q1, I0, I1, layers=10, functions=10, k=10
         How the learning rate changes during the steps (Adam only). "cosine" decreases it smoothly from `lr` to 1 % of `lr`.
     smoothing : tuple of int, optional
         Widths (in frames) of a moving average applied to `q0` and `q1` during the search, one stage per width, from coarse to fine,
-        keeping the network between the stages. (1,) means no smoothing. The final loss and distance always use the unsmoothed curves.
+        keeping the network between the stages. Default is (41, 11, 3, 1); (1,) means no smoothing. The final loss and distance
+        always use the unsmoothed curves.
     return_history : bool, optional
         If True, also return the loss at every iteration or step (on the smoothed problem of its stage).
+    return_network : bool, optional
+        If True, also return the trained network, for inspecting its weights or evaluating the loss at other weights.
 
     Returns
     -------
@@ -64,6 +68,8 @@ def find_optimal_diffeomorphism_dl(q0, q1, I0, I1, layers=10, functions=10, k=10
         The final value of the loss on the unsmoothed curves (only if `return_loss` is True).
     list of float, optional
         The loss history (only if `return_history` is True).
+    CurveReparametrizer, optional
+        The trained network (only if `return_network` is True).
     """
     if optimizer not in ("lbfgs", "adam"):
         raise ValueError(f"optimizer must be 'lbfgs' or 'adam', got {optimizer!r}")
@@ -127,4 +133,6 @@ def find_optimal_diffeomorphism_dl(q0, q1, I0, I1, layers=10, functions=10, k=10
         out.append(final_loss)
     if return_history:
         out.append(history)
+    if return_network:
+        out.append(network)
     return out[0] if len(out) == 1 else tuple(out)

@@ -10,7 +10,7 @@ from .optimal_phi import find_optimal_diffeomorphism_dl
 
 
 def dl_distance(c0, c1, layers=10, functions=10, k=1024, max_iter=500,
-                optimizer="lbfgs", lr=1e-2, steps=3000, schedule="constant", smoothing=(1,)):
+                optimizer="lbfgs", lr=1e-2, steps=3000, schedule="constant", smoothing=(41, 11, 3, 1)):
     """
     Deep learning distance between two curves in SO(3)^d, with time alignment found by training a reparameterization network.
     Follows the same four steps as `dynamic_distance`; only the search for the reparameterization differs.
@@ -30,7 +30,8 @@ def dl_distance(c0, c1, layers=10, functions=10, k=1024, max_iter=500,
     max_iter : int, optional
         Maximum number of L-BFGS iterations. Default is 500.
     optimizer, lr, steps, schedule, smoothing :
-        The optimization method and its settings, see `find_optimal_diffeomorphism_dl`. The defaults are the original L-BFGS setup.
+        The optimization method and its settings, see `find_optimal_diffeomorphism_dl`. The defaults are L-BFGS with smoothing
+        widths 41, 11, 3, 1.
 
     Returns
     -------

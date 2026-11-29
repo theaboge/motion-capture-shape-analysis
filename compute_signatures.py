@@ -12,7 +12,11 @@ the `seconds` of a pair is the time of its distance plus its share of the two si
 pairs, so each signature is split evenly over those). Summing the `seconds` column therefore gives the total time of the run,
 as it does for DP and DL. Loading the curves is not counted, in the same way as in compute_dp.py and compute_dl.py.
 
-    python compute_signatures.py --out data/results/signatures.csv
+    python compute_signatures.py              # x_c, level 3  ->  data/results/signatures_xc_k3.csv
+    python compute_signatures.py --path q     # q, level 3    ->  data/results/signatures_q_k3.csv
+
+--path chooses what the log-signature is taken of: "xc" (the default), the integral x_c of the right-logarithmic
+derivative, or "q", the right-logarithmic derivative itself (see shapes/log_signature_distance.py).
 """
 
 import csv, argparse, time
@@ -24,7 +28,10 @@ from shapes.mocap_io import load_curve
 from dataset import ANIMATIONS, paths_for
 
 
-def compute_all_signatures(k=3):
+SIGNATURE_OF = {"q": ls.curve_log_signature, "xc": ls.curve_log_signature_integrated}
+
+
+def compute_all_signatures(k=4, path="xc"):
     """
     Compute and cache the log-signature of every animation once.
 
@@ -32,6 +39,8 @@ def compute_all_signatures(k=3):
     ----------
     k : int, optional
         Signature truncation level (default 3).
+    path : {"q", "xc"}, optional
+        The path the log-signature is taken of (default "xc").
 
     Returns
     -------
@@ -54,7 +63,7 @@ def compute_all_signatures(k=3):
         curve = load_curve(aid, asf_path, amc_path, crop)
 
         t0 = time.perf_counter()
-        signatures[aid] = ls.curve_log_signature(curve, s)
+        signatures[aid] = SIGNATURE_OF[path](curve, s)
         seconds[aid] = time.perf_counter() - t0
         print(f"id {aid} ({ANIMATIONS[aid]['file']}) signature computed in {seconds[aid]:.3f}s")
     return signatures, seconds, setup_seconds
@@ -62,11 +71,14 @@ def compute_all_signatures(k=3):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--k", type=int, default=5, help="signature truncation level")
-    ap.add_argument("--out", default="data/results/signatures_k=5.csv")
+    ap.add_argument("--k", type=int, default=3, help="signature truncation level")
+    ap.add_argument("--path", choices=list(SIGNATURE_OF), default="xc", help="what the signature is taken of")
+    ap.add_argument("--out", help="CSV file to write (default: data/results/signatures_<path>_k<k>.csv)")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = f"data/results/signatures_{args.path}_k{args.k}.csv"
 
-    signatures, signature_seconds, setup_seconds = compute_all_signatures(k=args.k)
+    signatures, signature_seconds, setup_seconds = compute_all_signatures(k=args.k, path=args.path)
 
     ids = sorted(ANIMATIONS)
     n_animations = len(ids)
