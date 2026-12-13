@@ -44,7 +44,7 @@ def case(job):
     else:
         pair, exact = known_warp_pair(anim, strength, 1.0)
     _, _, I0, I1, q0, q1 = pair
-    network = find_optimal_diffeomorphism_dl(q0, q1, I0, I1, smoothing=smoothing, return_network=True)[1]
+    network = find_optimal_diffeomorphism_dl(q0, q1, I0, I1, functions=10, smoothing=smoothing, return_network=True)[1]
     warp = study.network_warp(network)
     t = np.linspace(0, 1, 2001)
     return dict(kind=kind, anim=anim, strength=strength, smoothing="-".join(map(str, smoothing)),

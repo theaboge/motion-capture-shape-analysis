@@ -142,7 +142,7 @@ def run(job):
                 p1 = p1 + noise * rng.standard_normal(p1.shape)
             q0, q1 = frame_difference_srvt(p0, I), frame_difference_srvt(p1, I)
         _phi, final, history, network = find_optimal_diffeomorphism_dl(
-            q0, q1, I, I, smoothing=(1,), return_loss=True, return_history=True, return_network=True)
+            q0, q1, I, I, functions=10, smoothing=(1,), return_loss=True, return_history=True, return_network=True)
         iterations = len(history)
         # On the input that DL was given: the loss of the phi it found and of the exact phi. If the found one is higher, the
         # optimization stopped short; if it is lower, this input prefers another phi than the exact one.

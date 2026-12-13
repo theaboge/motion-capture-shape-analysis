@@ -8,11 +8,12 @@ recomputed. The settings are stored in every row, and a run refuses to append
 to a file that was made with different settings. (A file from before this was added has no
 `settings` column and is accepted as it is.)
 
-The defaults are the setup used for the results (L-BFGS, smoothing widths 41, 11, 3, 1, at most 500 iterations per stage,
-L = M = 10, K = 1024). Use --smoothing 1 to run without smoothing.
-The tuning section of notebooks/explore.ipynb compares other settings, for example Adam:
+The network is trained with L-BFGS. The defaults are smoothing widths 41, 11, 3, 1, at most 500 iterations per stage,
+L = 10, M = 15 and K = 1024. The main results use L = M = 5:
 
-    python compute_dl.py --optimizer adam --lr 0.03 --schedule cosine --steps 3000 --out data/results/dl_adam.csv
+    python compute_dl.py --layers 5 --functions 5 --out data/results/dl_L5_M5_K1024.csv
+
+Use --smoothing 1 to run without smoothing.
 """
 
 import csv, time, argparse, sys
@@ -99,21 +100,17 @@ if __name__ == "__main__":
     # method re-imports this file in every worker process, which would
     # re-trigger pool creation recursively and crash.
     ap = argparse.ArgumentParser()
-    ap.add_argument("--optimizer", choices=["lbfgs", "adam"], default="lbfgs", help="optimization method")
     ap.add_argument("--max-iter", type=int, default=500, help="maximum number of L-BFGS iterations")
-    ap.add_argument("--lr", type=float, default=0.01, help="learning rate (Adam)")
-    ap.add_argument("--steps", type=int, default=3000, help="number of steps (Adam)")
-    ap.add_argument("--schedule", choices=["constant", "cosine"], default="constant", help="how the learning rate changes (Adam)")
     ap.add_argument("--smoothing", type=int, nargs="+", default=[41, 11, 3, 1], help="widths of the moving average on q during the search, coarse to fine (1 = none)")
     ap.add_argument("--layers", type=int, default=10, help="number of layers L in the reparameterization network")
-    ap.add_argument("--functions", type=int, default=10, help="number of basis functions M per layer")
+    ap.add_argument("--functions", type=int, default=15, help="number of basis functions M per layer")
     ap.add_argument("--k", type=int, default=1024, help="number of points where the loss is evaluated")
     ap.add_argument("--processes", type=int, default=8, help="number of parallel worker processes")
     ap.add_argument("--out", default="data/results/dl.csv", help="CSV file to append results to")
     args = ap.parse_args()
 
-    settings = dict(layers=args.layers, functions=args.functions, k=args.k, max_iter=args.max_iter, optimizer=args.optimizer,
-                    lr=args.lr, steps=args.steps, schedule=args.schedule, smoothing=tuple(args.smoothing))
+    settings = dict(layers=args.layers, functions=args.functions, k=args.k, max_iter=args.max_iter,
+                    smoothing=tuple(args.smoothing))
     tag = config_name(settings)
 
     ids = sorted(ANIMATIONS)

@@ -2,8 +2,7 @@ from abc import ABC, abstractmethod
 
 import torch
 
-from .derivatives import batch_determinant
-from .utils import torch_square_grid, col_linspace
+from .utils import col_linspace
 
 
 class ShapeDistanceBase(ABC):
@@ -58,12 +57,4 @@ class CurveDistance(ShapeDistanceBase):
 
     def get_determinant(self, network):
         return network.derivative(self.X, self.h)
-
-
-def component_mse(inputs, targets, component: int):
-    """Stored here for now, will probably be moved elsewhere in the future"""
-    return (
-        torch.sum((inputs[..., component] - targets[..., component]) ** 2)
-        / inputs[..., component].nelement()
-    )
 

@@ -74,7 +74,7 @@ def dl_warp(pair, smoothing, placement):
     _, _, I0, I1, q0, q1 = pair
     if placement == "midpoint":
         (q0, I0), (q1, I1) = midpoints(q0, I0), midpoints(q1, I1)
-    network = find_optimal_diffeomorphism_dl(q0, q1, I0, I1, smoothing=smoothing, return_network=True)[1]
+    network = find_optimal_diffeomorphism_dl(q0, q1, I0, I1, functions=10, smoothing=smoothing, return_network=True)[1]
     return study.network_warp(network)
 
 

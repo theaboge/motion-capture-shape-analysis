@@ -2,7 +2,7 @@ import re
 from torch.nn import Module
 from abc import ABC, abstractmethod
 
-from .derivatives import central_differences, jacobian
+from .derivatives import central_differences
 
 
 class DeepShapeLayer(Module, ABC):

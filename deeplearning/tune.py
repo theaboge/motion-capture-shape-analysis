@@ -57,6 +57,8 @@ def _solve(cfg, id1, id2):
     Run the DL method with the settings `cfg` on one pair, and return the distance on the rotation curves (and the loss and the history).
     """
     c = full_config(cfg)
+    if c["optimizer"] != "lbfgs":
+        raise ValueError(f"the DL method now only uses L-BFGS; the {c['optimizer']} results in the CSV can be read but not rerun")
     c0 = load_curve(id1, *paths_for(id1))
     c1 = load_curve(id2, *paths_for(id2))
 
@@ -67,7 +69,7 @@ def _solve(cfg, id1, id2):
     q1 = skew_to_vector(SRVT(c1, I1))
     phi, loss, history = find_optimal_diffeomorphism_dl(
         q0, q1, I0, I1, layers=c["layers"], functions=c["functions"], k=c["k"], max_iter=c["max_iter"],
-        optimizer=c["optimizer"], lr=c["lr"], steps=c["steps"], schedule=c["schedule"], smoothing=c["smoothing"],
+        smoothing=c["smoothing"],
         return_loss=True, return_history=True)
     distance = curves.distance(c0, curves.reparameterize(phi, I1, c1), I0=I0, I1=I1)
     return distance, loss, history, time.perf_counter() - t0

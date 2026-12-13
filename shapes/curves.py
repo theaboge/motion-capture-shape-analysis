@@ -6,7 +6,18 @@ moving a curve's origin to the identity, and reparameterization.
 from numpy import linspace, array, dot, zeros
 from .dynamic_distance import find_optimal_diffeomorphism, L2_metric
 from .so3_math import skew_to_vector, SRVT
+from .fast_rotations import srvt_vector, reparameterize_fast
 from .so3_math import interpolate as tf_interpolate
+
+
+def srvt_vectors(c, I):
+    """
+    SRVT of a curve in SO(3)^d in vector form (n x 3d). Multi-joint curves use the compiled version in `fast_rotations`, 
+    which gives the same result as `skew_to_vector(SRVT(c, I))`; single-joint curves use the Python version.
+    """
+    if len(c.shape) == 4:
+        return srvt_vector(c, I)
+    return skew_to_vector(SRVT(c, I))
 
 
 def distance(c0, c1, I0=None, I1=None):
@@ -37,13 +48,13 @@ def distance(c0, c1, I0=None, I1=None):
     if I1 is None:
         I1 = linspace(0, 1, c1.shape[1 if is_multi else 0])
 
-    q0 = skew_to_vector(SRVT(c0, I0))
-    q1 = skew_to_vector(SRVT(c1, I1))
+    q0 = srvt_vectors(c0, I0)
+    q1 = srvt_vectors(c1, I1)
 
     return L2_metric(q0, q1, I0, I1)
 
 
-def dynamic_distance(c0, c1, depth=9):
+def dynamic_distance(c0, c1, depth=5):
     """
     Dynamic programming distance between two curves in SO(3)^d, with time alignment. Recurses over multi-joint curves.
 
@@ -54,7 +65,7 @@ def dynamic_distance(c0, c1, depth=9):
     c1 : ndarray, shape (n, 3, 3) or (d, n, 3, 3)
         Another curve (or multi-joint curve) of rotation matrices.
     depth : int, optional   
-        The depth of the dynamic programming search. Higher values are more accurate but slower. Default is 9.
+        The depth of the dynamic programming search. Higher values are more accurate but slower. Default is 5.
 
     Returns
     -------
@@ -65,8 +76,8 @@ def dynamic_distance(c0, c1, depth=9):
     I0 = linspace(0, 1, c0.shape[1 if is_multi else 0])
     I1 = linspace(0, 1, c1.shape[1 if is_multi else 0])
 
-    q0 = skew_to_vector(SRVT(c0, I0))
-    q1 = skew_to_vector(SRVT(c1, I1))
+    q0 = srvt_vectors(c0, I0)
+    q1 = srvt_vectors(c1, I1)
 
     I1_new = find_optimal_diffeomorphism(q0, q1, I0, I1, depth)
     c1_new = reparameterize(I1_new, I1, c1)
@@ -94,7 +105,32 @@ def move_origin_to_zero(c):
 
 def reparameterize(I_new, I, c):
     """
+    Reparameterize a curve in SO(3)^d to a new sample-time grid. Multi-joint curves use the compiled version in `fast_rotations`, 
+    which gives the same result as `reparameterize_reference`.
+
+    Parameters
+    ----------
+    I_new : ndarray, shape (n,)
+        The new sample-time grid.
+    I : ndarray, shape (n,)
+        The original sample-time grid.
+    c : ndarray, shape (n, 3, 3) or (d, n, 3, 3)
+        A curve (or multi-joint curve) of rotation matrices.
+
+    Returns
+    -------
+    ndarray
+        The reparameterized curve.
+    """
+    if len(c.shape) == 4:
+        return reparameterize_fast(I_new, I, c)
+    return reparameterize_reference(I_new, I, c)
+
+
+def reparameterize_reference(I_new, I, c):
+    """
     Reparameterize a curve in SO(3)^d to a new sample-time grid. Recurses over multi-joint curves.
+    This is the Python reference version; `reparameterize` uses the compiled version for multi-joint curves.
     
     Parameters
     ----------      
@@ -111,7 +147,7 @@ def reparameterize(I_new, I, c):
         The reparameterized curve.
     """
     if len(c.shape) == 4:
-        return array([reparameterize(I_new, I, e) for e in c])
+        return array([reparameterize_reference(I_new, I, e) for e in c])
 
     c_new = zeros(c.shape)
     N = c.shape[0]
