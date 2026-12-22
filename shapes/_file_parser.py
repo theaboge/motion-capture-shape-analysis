@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature), through mocap_io.py.
+
 Parses raw CMU `.amc` (motion) and `.asf` (skeleton) files into `Animation` and `Skeleton` objects. 
 The mocap file-format reader.
 """

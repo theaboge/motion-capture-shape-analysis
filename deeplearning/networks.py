@@ -1,6 +1,16 @@
+# Adapted from `funcshape/networks.py` in funcshape (https://github.com/jorgenriseth/funcshape) by Jørgen Riseth,
+# which is licensed under the GNU General Public License v3.0 (https://github.com/jorgenriseth/funcshape/blob/main/LICENSE).
+# Modified in 2026 for this project: removed SurfaceReparametrizer; relative imports.
+
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+The network: the layers composed into one reparametrization.
+"""
+
 from abc import ABC, abstractmethod
 
-from torch import no_grad, eye, ones_like
+from torch import no_grad, ones_like
 from torch.nn import Module, ModuleList
 
 from .layerbase import DeepShapeLayer

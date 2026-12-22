@@ -1,12 +1,13 @@
 # Python
 __pycache__/
 *.pyc
-.venv/
+.venv*/
 
 # macOS
 .DS_Store
 
-# Project data (raw mocap files, parsed-curve cache, computed results --
-# large and/or regenerable, not source)
+# Cache of parsed curves, rebuilt from data/subjects
 data/raw/
-data/results/*.csv
+
+# Results of earlier runs that are not used
+data/results/archive/

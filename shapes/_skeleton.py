@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature), through mocap_io.py.
+
 The Skeleton and Bone classes: a bone hierarchy keyed by name, each bone
 carrying only what `animation_to_so3.animation_to_SO3` actually reads from it.
 """

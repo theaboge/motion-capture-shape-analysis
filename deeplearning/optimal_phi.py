@@ -1,4 +1,6 @@
 """
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
 Deep learning search for the optimal reparameterization of one curve onto another.
 The DL counterpart of `shapes.dynamic_distance.find_optimal_diffeomorphism`.
 """

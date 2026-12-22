@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature).
+
 Core Lie-group toolbox for SO(3): the hat-inverse isomorphism from so(3)
 to R^3, the log/exp maps between SO(3) and so(3), geodesic interpolation,
 the right-logarithmic derivative, and the Square Root Velocity Transform

@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature), through mocap_io.py.
+
 The Animation class: a parsed `.amc` motion as a sequence of frames.
 """
 

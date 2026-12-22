@@ -1,3 +1,13 @@
+# Adapted from `funcshape/loss.py` in funcshape (https://github.com/jorgenriseth/funcshape) by Jørgen Riseth,
+# which is licensed under the GNU General Public License v3.0 (https://github.com/jorgenriseth/funcshape/blob/main/LICENSE).
+# Modified in 2026 for this project: removed SurfaceDistance, ComponentDistance, component_mse and ImageComponentDistance; relative imports.
+
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+The loss: the L2 distance between q and the reparametrized r, at K points.
+"""
+
 from abc import ABC, abstractmethod
 
 import torch
@@ -57,4 +67,3 @@ class CurveDistance(ShapeDistanceBase):
 
     def get_determinant(self, network):
         return network.derivative(self.X, self.h)
-

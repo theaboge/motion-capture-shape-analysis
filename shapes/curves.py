@@ -1,4 +1,6 @@
 """
+Method: DP and DLD (`dynamic_distance` is DP). The signature method only shares `move_origin_to_zero`, used when loading.
+
 Operations on whole curves in SO(3)^d: the SRVT-only distance (no time alignment), the DP-optimized distance (with time alignment), 
 moving a curve's origin to the identity, and reparameterization.
 """

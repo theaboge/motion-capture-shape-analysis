@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature).
+
 Loads a parsed animation as a curve in SO(3)^d, with caching to .npy.
 """
 

@@ -1,3 +1,13 @@
+# Adapted from `funcshape/layers/sineseries.py` in funcshape (https://github.com/jorgenriseth/funcshape) by Jørgen Riseth,
+# which is licensed under the GNU General Public License v3.0 (https://github.com/jorgenriseth/funcshape/blob/main/LICENSE).
+# Modified in 2026 for this project: renamed; relative imports.
+
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+The sine series layer of the network, with the projection that keeps it a diffeomorphism.
+"""
+
 import torch
 from numpy import pi
 

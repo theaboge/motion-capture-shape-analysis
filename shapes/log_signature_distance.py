@@ -1,4 +1,6 @@
 """
+Method: signature.
+
 Log-signature computation and the normalized log-signature distance (sim_n / d_sig).
 """
 
@@ -47,12 +49,8 @@ def curve_log_signature(c, s):
 
     Note
     ----
-    This computes the right-logarithmic derivative `q` of `c` (the same
-    quantity `SRVT` normalizes) and calls `log_signature(q, s)` directly on
-    that piecewise-constant `q`, rather than on a piecewise-linear lift of
-    `q`. Whether the signature should technically be taken of a lifted
-    path instead is an open question -- flagged here since it would alter
-    every signature-based result in this project.
+    The log-signature is taken of the right-logarithmic derivative `q` of `c` (the quantity `SRVT` normalizes), as in the
+    published code. The main results use `curve_log_signature_integrated`, which takes it of the integral of `q`.
     """
     is_multi = len(c.shape) == 4
     I = linspace(0, 1, c.shape[1 if is_multi else 0])
@@ -107,11 +105,10 @@ def curve_log_signature_integrated(c, s):
 
 def normalized_linear_distance(sig0, sig1):
     """
-    Normalized log-signature distance: sim_n(x, y) from the thesis
-    (Sec. 9.3, eq. 9.1) / d_sig throughout this project.
+    Normalized log-signature distance d_sig (sim_n in Lystad's thesis, Section 9.3, eq. 9.1).
 
     Each signature is normalized by its own norm before differencing --
-    the raw, unnormalized distance (sigma_L^n in the thesis / Sec. 9.2) is
+    the raw, unnormalized distance (sigma_L^n in Lystad's Section 9.2) is
     known to produce uneven, poorly-scaled results across different
     animations, which is why this normalized version exists and is what
     this project actually uses.

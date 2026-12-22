@@ -1,11 +1,15 @@
 """
+Method: all (DP, DLD and signature).
+
 The 29-animation dataset used throughout this project (subjects 16, 13,
 35, 02): where the raw files live, which crop window each trial needs,
 and how to resolve an animation id to its file paths.
 """
 
+from pathlib import Path
+
 # Where the raw CMU .asf/.amc files live.
-SUBJECT_DIR = "/Users/theaboge/Documents/Prosjekt/motion-shape-analysis/data/subjects"
+SUBJECT_DIR = str(Path(__file__).resolve().parent / "data" / "subjects")
 
 # `crop` is (start, stop) in frames, trimming standstill lead-in/lead-out for forward-jump trials and some walk trials; 
 # `None` means use the

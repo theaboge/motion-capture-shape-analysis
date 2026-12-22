@@ -1,11 +1,12 @@
 """
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
 Deep learning distance between two curves in SO(3)^d: the DL counterpart of `shapes.curves.dynamic_distance`.
 """
 
 from numpy import linspace
 
 from shapes.curves import distance, reparameterize, srvt_vectors
-from shapes.so3_math import skew_to_vector, SRVT
 from .optimal_phi import find_optimal_diffeomorphism_dl
 
 

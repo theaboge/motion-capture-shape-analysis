@@ -1,4 +1,6 @@
 """
+Method: DP and DLD.
+
 Compiled (Numba) versions of the two operations on whole curves in SO(3)^d that DP and DL have in common:
 
     srvt_vector       : the SRVT of a multi-joint curve, directly in vector form (n x 3d). Same result as

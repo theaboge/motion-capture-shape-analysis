@@ -1,3 +1,13 @@
+# Adapted from `funcshape/utils.py` in funcshape (https://github.com/jorgenriseth/funcshape) by Jørgen Riseth,
+# which is licensed under the GNU General Public License v3.0 (https://github.com/jorgenriseth/funcshape/blob/main/LICENSE).
+# Modified in 2026 for this project: removed torch_square_grid.
+
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+Small tensor helpers.
+"""
+
 import numpy as np
 import torch
 

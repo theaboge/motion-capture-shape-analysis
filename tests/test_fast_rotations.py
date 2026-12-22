@@ -1,4 +1,6 @@
 """
+Method: DP and DLD.
+
 Tests that the compiled SRVT and reparametrization in shapes/fast_rotations.py give the same results as the Python versions in shapes/so3_math.py and shapes/curves.py. Run with `pytest tests` from the project root.
 """
 

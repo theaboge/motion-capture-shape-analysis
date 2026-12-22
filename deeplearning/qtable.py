@@ -1,3 +1,9 @@
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+The SRVT of a recorded motion as a piecewise linear function of time, which the loss can differentiate.
+"""
+
 import torch
 
 

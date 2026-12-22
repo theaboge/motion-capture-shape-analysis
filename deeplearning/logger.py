@@ -1,3 +1,13 @@
+# Adapted from `funcshape/logging.py` in funcshape (https://github.com/jorgenriseth/funcshape) by Jørgen Riseth,
+# which is licensed under the GNU General Public License v3.0 (https://github.com/jorgenriseth/funcshape/blob/main/LICENSE).
+# Modified in 2026 for this project: renamed; no change of the code.
+
+"""
+Method: DLD (deep learning of diffeomorphisms; `dl` in the names).
+
+Loggers that follow the optimizer.
+"""
+
 import time
 
 

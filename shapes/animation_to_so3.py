@@ -1,4 +1,6 @@
 """
+Method: all (DP, DLD and signature), through mocap_io.py.
+
 Converts a parsed skeleton + animation into a curve in SO(3)^d -- one rotation matrix per joint per frame.
 """
 

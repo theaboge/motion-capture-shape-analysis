@@ -1,9 +1,10 @@
 """
+Method: all (DP, DLD and signature), through so3_math.py.
+
 Small, shared utilities used throughout the package: a norm for so(3)
 elements and a shape-sniffing helper.
 """
 
-from numpy import sqrt, trace, dot
 from numpy.linalg import norm as np_norm
 
 #: Tolerance below which an angle/norm is treated as exactly zero, to avoid
@@ -24,10 +25,9 @@ def norm(r):
     Returns
     -------
     float
-        The norm of `r`.
+        The norm of `r`. For a skew-symmetric matrix the spectral norm equals the Euclidean norm of the
+        corresponding vector, which is the rotation angle.
     """
-    if r.shape is (3, 3):
-        return sqrt(0.5 * trace(dot(r, r.T)))
     return np_norm(r, ord=2)
 
 
